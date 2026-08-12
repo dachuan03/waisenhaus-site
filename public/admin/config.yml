@@ -11,6 +11,7 @@
 backend:
   name: github
   # HIER ANPASSEN: dein GitHub-Benutzername / Name des Repositorys
+  base_url: https://sveltia-cms-auth.dodachuan2003.workers.dev
   repo: dachuan03/waisenhaus-site
   branch: main
   # Fasst mehrere Änderungen zu einem Commit zusammen
