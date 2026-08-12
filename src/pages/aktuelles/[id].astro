@@ -1,0 +1,103 @@
+---
+/**
+ * Dynamische Route: erzeugt aus jeder Markdown-Datei in
+ * src/content/aktuelles/ automatisch eine eigene Unterseite.
+ * Eine neue Datei = eine neue Seite. Kein Code nötig.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SpendenButton from '../../components/SpendenButton.astro';
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const beitraege = await getCollection('aktuelles', ({ data }) => !data.entwurf);
+  return beitraege.map((beitrag) => ({
+    params: { id: beitrag.id },
+    props: { beitrag },
+  }));
+}
+
+interface Props {
+  beitrag: CollectionEntry<'aktuelles'>;
+}
+
+const { beitrag } = Astro.props;
+const { Content } = await render(beitrag);
+
+const formatDatum = (d: Date) =>
+  d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout titel={beitrag.data.titel} beschreibung={beitrag.data.kurzfassung}>
+  <article class="section">
+    <div class="container">
+      <div class="prose">
+        <a class="zurueck" href="/aktuelles/">← Alle Beiträge</a>
+        <p class="datum">
+          <time datetime={beitrag.data.datum.toISOString()}>
+            {formatDatum(beitrag.data.datum)}
+          </time>
+        </p>
+        <h1>{beitrag.data.titel}</h1>
+        <p class="lead">{beitrag.data.kurzfassung}</p>
+      </div>
+
+      {beitrag.data.bild && (
+        <img
+          class="titelbild"
+          src={beitrag.data.bild}
+          alt={beitrag.data.bildAlt ?? ''}
+        />
+      )}
+
+      <div class="prose inhalt">
+        <Content />
+      </div>
+
+      <aside class="prose aufruf">
+        <p>Unsere Arbeit wird vollständig aus Spenden finanziert.</p>
+        <SpendenButton />
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .zurueck {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-size: 0.92rem;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .zurueck:hover { text-decoration: underline; }
+
+  .datum {
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+    margin-bottom: 0.5rem;
+  }
+
+  .titelbild {
+    width: 100%;
+    max-width: var(--maxw);
+    border-radius: var(--radius-lg);
+    margin-block: 2.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .inhalt :global(h2) {
+    margin-top: 2.25rem;
+    font-size: 1.45rem;
+  }
+  .inhalt :global(p) { color: var(--ink-soft); }
+  .inhalt :global(ul) { color: var(--ink-soft); padding-left: 1.25rem; }
+
+  .aufruf {
+    margin-top: 3.5rem;
+    padding: 2rem;
+    background: var(--accent-soft);
+    border-radius: var(--radius-lg);
+  }
+  .aufruf p { margin-bottom: 1.25rem; font-weight: 500; }
+</style>

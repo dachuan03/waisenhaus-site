@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SpendenButton from '../components/SpendenButton.astro';
+import site from '../data/site.json';
+import { getCollection } from 'astro:content';
+
+// Die drei neuesten Beiträge holen, Entwürfe rausfiltern
+const alleNews = await getCollection('aktuelles', ({ data }) => !data.entwurf);
+const news = alleNews
+  .sort((a, b) => b.data.datum.getTime() - a.data.datum.getTime())
+  .slice(0, 3);
+
+const projekte = (await getCollection('projekte')).sort(
+  (a, b) => a.data.reihenfolge - b.data.reihenfolge
+);
+
+const formatDatum = (d: Date) =>
+  d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout titel="Startseite">
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="container hero__innen">
+      <div class="hero__text">
+        <p class="eyebrow">Seit {site.jahrGegruendet} in Quảng Nam</p>
+        <h1>{site.tagline}</h1>
+        <p class="lead">{site.description}</p>
+        <div class="hero__knoepfe">
+          <SpendenButton text="Jetzt spenden" />
+          <a class="btn btn--ghost" href="/projekte/">Unsere Arbeit ansehen</a>
+        </div>
+        <p class="hero__hinweis">
+          Spenden laufen direkt über {site.spendenplattform}. Wir nehmen kein Geld
+          auf dieser Website entgegen.
+        </p>
+      </div>
+
+      <div class="hero__bild">
+        <img src="/media/platzhalter-kinder.svg" alt="Platzhalterbild — hier später ein echtes Foto der Einrichtung einsetzen" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Zahlen ===== -->
+  <section class="zahlen">
+    <div class="container zahlen__innen">
+      <div class="zahl">
+        <span class="zahl__wert">{site.kinderBetreut}</span>
+        <span class="zahl__label">Kinder werden derzeit betreut</span>
+      </div>
+      <div class="zahl">
+        <span class="zahl__wert">{site.einrichtungen}</span>
+        <span class="zahl__label">Einrichtungen in Quảng Nam</span>
+      </div>
+      <div class="zahl">
+        <span class="zahl__wert">{new Date().getFullYear() - site.jahrGegruendet}</span>
+        <span class="zahl__label">Jahre vor Ort</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Unsere Arbeit ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <p class="eyebrow">Unsere Arbeit</p>
+        <h2>Wofür Spenden verwendet werden</h2>
+        <p class="lead">
+          Wir arbeiten in drei Bereichen. Jeder Bereich hat ein festes Budget
+          und wird einmal im Jahr öffentlich abgerechnet.
+        </p>
+      </div>
+
+      <div class="grid" style="margin-top: 2.5rem;">
+        {projekte.map((p) => (
+          <article class="card">
+            <div class="card__body">
+              <div class="projekt__icon" aria-hidden="true">{p.data.icon}</div>
+              <h3 class="card__title">{p.data.titel}</h3>
+              <p class="card__text">{p.data.kurzfassung}</p>
+              <a class="card__more" href="/projekte/">Mehr erfahren →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Aktuelles ===== -->
+  <section class="section section--warm">
+    <div class="container">
+      <div class="kopfzeile">
+        <div>
+          <p class="eyebrow">Aus den Einrichtungen</p>
+          <h2>Aktuelles</h2>
+        </div>
+        <a class="btn btn--ghost" href="/aktuelles/">Alle Beiträge</a>
+      </div>
+
+      <div class="grid" style="margin-top: 2.5rem;">
+        {news.map((n) => (
+          <article class="card">
+            <div class="card__body">
+              <p class="card__meta">{formatDatum(n.data.datum)}</p>
+              <h3 class="card__title">
+                <a href={`/aktuelles/${n.id}/`}>{n.data.titel}</a>
+              </h3>
+              <p class="card__text">{n.data.kurzfassung}</p>
+              <a class="card__more" href={`/aktuelles/${n.id}/`}>Weiterlesen →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Spendenaufruf ===== -->
+  <section class="aufruf">
+    <div class="container aufruf__innen">
+      <h2>Schon 15 € decken die Schulmaterialien eines Kindes für ein Jahr.</h2>
+      <p>
+        Wir sammeln über {site.spendenplattform}, damit jede Zahlung
+        nachvollziehbar dokumentiert ist. Du wirst dorthin weitergeleitet.
+      </p>
+      <SpendenButton text={`Über ${site.spendenplattform} spenden`} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 7vw, 5rem); }
+
+  .hero__innen {
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: 1fr;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .hero__innen { grid-template-columns: 1.1fr 0.9fr; }
+  }
+
+  .hero__knoepfe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  .hero__hinweis {
+    margin-top: 1.25rem;
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+  }
+
+  .hero__bild img {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    width: 100%;
+  }
+
+  .zahlen { padding-block: 1rem 2rem; }
+  .zahlen__innen {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    background: var(--primary-soft);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+  }
+
+  .zahl { text-align: center; }
+  .zahl__wert {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+  }
+  .zahl__label {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .projekt__icon { font-size: 1.9rem; margin-bottom: 0.75rem; }
+
+  .kopfzeile {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .aufruf {
+    background: var(--accent-soft);
+    padding-block: clamp(3rem, 7vw, 4.5rem);
+  }
+  .aufruf__innen { max-width: 62ch; }
+  .aufruf__innen h2 { margin-bottom: 0.75rem; }
+  .aufruf__innen p { color: var(--ink-soft); margin-bottom: 1.75rem; }
+</style>

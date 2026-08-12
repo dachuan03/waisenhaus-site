@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+
+const ausgaben = [
+  { posten: 'Unterkunft und Verpflegung', anteil: 58, betrag: '37.178 €' },
+  { posten: 'Bildung und Ausbildung', anteil: 24, betrag: '15.384 €' },
+  { posten: 'Gesundheit und Betreuung', anteil: 11, betrag: '7.051 €' },
+  { posten: 'Verwaltung', anteil: 7, betrag: '4.487 €' },
+];
+---
+
+<BaseLayout
+  titel="Transparenz"
+  beschreibung="Einnahmen, Ausgaben und Jahresberichte im Überblick."
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Transparenz</p>
+      <h1>Wohin das Geld geht</h1>
+      <p class="lead">
+        Zahlen für das Geschäftsjahr 2025. Die Beträge stammen aus dem
+        Jahresbericht, den du unten herunterladen kannst.
+      </p>
+    </div>
+
+    <div class="container">
+      <div class="uebersicht">
+        <div class="kennzahl">
+          <span class="kennzahl__label">Einnahmen 2025</span>
+          <span class="kennzahl__wert">68.400 €</span>
+          <span class="kennzahl__zusatz">davon 91 % Privatspenden</span>
+        </div>
+        <div class="kennzahl">
+          <span class="kennzahl__label">Ausgaben 2025</span>
+          <span class="kennzahl__wert">64.100 €</span>
+          <span class="kennzahl__zusatz">7 % Verwaltungsanteil</span>
+        </div>
+        <div class="kennzahl">
+          <span class="kennzahl__label">Rücklage</span>
+          <span class="kennzahl__wert">4.300 €</span>
+          <span class="kennzahl__zusatz">für Sturmschäden reserviert</span>
+        </div>
+      </div>
+
+      <h2 class="tabellen-titel">Ausgaben nach Bereich</h2>
+      <table class="tabelle">
+        <caption class="visually-hidden">
+          Aufteilung der Ausgaben des Jahres 2025 nach Bereichen
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Bereich</th>
+            <th scope="col">Anteil</th>
+            <th scope="col">Betrag</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ausgaben.map((a) => (
+            <tr>
+              <th scope="row">
+                {a.posten}
+                <span class="balken" style={`--anteil: ${a.anteil}%`}></span>
+              </th>
+              <td>{a.anteil} %</td>
+              <td>{a.betrag}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="container prose" style="margin-top: 3.5rem;">
+      <h2>Jahresberichte</h2>
+      <p>
+        <em>Platzhalter — hier später die echten PDF-Dateien verlinken. Lege
+        sie dazu in den Ordner <code>public/downloads/</code>.</em>
+      </p>
+      <ul class="downloads">
+        <li><a href="#">Jahresbericht 2025 (PDF)</a></li>
+        <li><a href="#">Jahresbericht 2024 (PDF)</a></li>
+      </ul>
+
+      <h2>Was mit deiner Spende passiert</h2>
+      <p>
+        Spenden laufen über {site.spendenplattform}. Die Plattform zieht eine
+        Transaktionsgebühr ab und überweist den Rest an die Organisation.
+        Wir nehmen auf dieser Website selbst kein Geld entgegen und speichern
+        keine Zahlungsdaten.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .uebersicht {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    margin-block: 2.5rem;
+  }
+
+  .kennzahl {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+  }
+  .kennzahl__label {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .kennzahl__wert {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-block: 0.35rem 0.25rem;
+  }
+  .kennzahl__zusatz { font-size: 0.88rem; color: var(--ink-soft); }
+
+  .tabellen-titel { margin-top: 3rem; }
+
+  .tabelle {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .tabelle th, .tabelle td {
+    text-align: left;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+  .tabelle thead th {
+    background: var(--surface-warm);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 700;
+  }
+  .tabelle tbody th { font-weight: 500; position: relative; }
+  .tabelle td { color: var(--ink-soft); white-space: nowrap; }
+  .tabelle tbody tr:last-child th,
+  .tabelle tbody tr:last-child td { border-bottom: none; }
+
+  .balken {
+    display: block;
+    height: 4px;
+    width: var(--anteil);
+    background: var(--primary);
+    border-radius: 2px;
+    margin-top: 0.45rem;
+    opacity: 0.75;
+  }
+
+  .downloads { list-style: none; padding: 0; }
+  .downloads li { margin-bottom: 0.5rem; }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+</style>

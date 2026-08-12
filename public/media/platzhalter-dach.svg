@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Platzhalterbild">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6efeb"/>
+      <stop offset="1" stop-color="#f5efe4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="640" cy="130" r="58" fill="#f2c98a" opacity=".8"/>
+  <path d="M0 430c90-40 160 10 250-20s150-70 250-40 210 20 300-10v240H0z" fill="#14614f" opacity=".18"/>
+  <path d="M0 490c110-30 180 15 280-10s170-50 260-25 180 15 260-5v150H0z" fill="#14614f" opacity=".28"/>
+  <g fill="#14614f" opacity=".45">
+    <circle cx="300" cy="360" r="26"/><rect x="278" y="392" width="44" height="80" rx="20"/>
+    <circle cx="380" cy="345" r="30"/><rect x="354" y="382" width="52" height="95" rx="24"/>
+    <circle cx="462" cy="365" r="24"/><rect x="442" y="395" width="41" height="76" rx="19"/>
+  </g>
+  <text x="400" y="558" font-family="Georgia, serif" font-size="21" fill="#55605a" text-anchor="middle">
+    Platzhalter — Bild: dach
+  </text>
+</svg>

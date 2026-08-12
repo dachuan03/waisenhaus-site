@@ -1,0 +1,40 @@
+---
+/**
+ * Der Spenden-Button.
+ *
+ * Der Link kommt IMMER aus src/data/site.json und steht nirgends
+ * sonst im Code. Wenn die Organisation irgendwann von GoFundMe zu
+ * betterplace wechselt, ändert sie genau ein Feld im CMS und alle
+ * Buttons der ganzen Seite zeigen auf die neue Adresse.
+ */
+import site from '../data/site.json';
+
+interface Props {
+  text?: string;
+  klasse?: string;
+}
+
+const { text = 'Jetzt spenden', klasse = '' } = Astro.props;
+---
+
+<a
+  class={`btn btn--donate ${klasse}`}
+  href={site.spendenlink}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  {text}
+  <span aria-hidden="true">→</span>
+  <span class="visually-hidden">(öffnet {site.spendenplattform} in neuem Tab)</span>
+</a>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

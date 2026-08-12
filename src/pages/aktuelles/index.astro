@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const beitraege = (await getCollection('aktuelles', ({ data }) => !data.entwurf)).sort(
+  (a, b) => b.data.datum.getTime() - a.data.datum.getTime()
+);
+
+const formatDatum = (d: Date) =>
+  d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  titel="Aktuelles"
+  beschreibung="Berichte aus unseren Einrichtungen in Quảng Nam."
+>
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <p class="eyebrow">Aus den Einrichtungen</p>
+        <h1>Aktuelles</h1>
+        <p class="lead">
+          Was bei uns passiert, wofür Geld ausgegeben wurde und was gerade
+          ansteht. Wir berichten mehrmals im Jahr.
+        </p>
+      </div>
+
+      <div class="grid" style="margin-top: 3rem;">
+        {beitraege.map((b) => (
+          <article class="card">
+            <div class="card__body">
+              <p class="card__meta">{formatDatum(b.data.datum)}</p>
+              <h2 class="card__title" style="font-size: 1.25rem;">
+                <a href={`/aktuelles/${b.id}/`}>{b.data.titel}</a>
+              </h2>
+              <p class="card__text">{b.data.kurzfassung}</p>
+              <a class="card__more" href={`/aktuelles/${b.id}/`}>Weiterlesen →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {beitraege.length === 0 && (
+        <p class="leer">Noch keine Beiträge veröffentlicht.</p>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .leer {
+    margin-top: 3rem;
+    padding: 3rem;
+    text-align: center;
+    background: var(--surface-warm);
+    border-radius: var(--radius-lg);
+    color: var(--ink-faint);
+  }
+</style>

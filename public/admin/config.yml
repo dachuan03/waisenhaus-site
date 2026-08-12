@@ -1,0 +1,132 @@
+# =============================================================
+# Sveltia CMS — Konfiguration der Redaktionsoberfläche
+#
+# Diese Datei bestimmt, WAS die Organisation bearbeiten darf.
+# Alles was hier nicht steht, kann sie auch nicht ändern —
+# das ist der Schutz vor kaputtem Layout.
+#
+# Erreichbar unter:  https://deine-domain.org/admin/
+# =============================================================
+
+backend:
+  name: github
+  # HIER ANPASSEN: dein GitHub-Benutzername / Name des Repositorys
+  repo: dachuan03/waisenhaus-site
+  branch: main
+  # Fasst mehrere Änderungen zu einem Commit zusammen
+  squash_merges: true
+
+# Sprache der Oberfläche
+locale: de
+
+# Wohin hochgeladene Bilder gespeichert werden
+media_folder: public/media
+public_folder: /media
+
+collections:
+  # -----------------------------------------------------------
+  # 1) Globale Einstellungen — hier steckt der Spendenlink
+  # -----------------------------------------------------------
+  - name: einstellungen
+    label: Einstellungen
+    files:
+      - name: allgemein
+        label: Allgemeine Angaben
+        file: src/data/site.json
+        description: >
+          Name, Spendenlink und Kontaktdaten. Diese Angaben erscheinen
+          automatisch überall auf der Website.
+        fields:
+          - { label: 'Name der Organisation', name: name, widget: string }
+          - { label: 'Slogan (große Überschrift auf der Startseite)', name: tagline, widget: string }
+          - { label: 'Kurzbeschreibung', name: description, widget: text }
+          - {
+              label: 'Spendenlink',
+              name: spendenlink,
+              widget: string,
+              hint: 'Vollständige Adresse der Spendenseite, z. B. https://www.gofundme.com/f/...',
+            }
+          - {
+              label: 'Name der Spendenplattform',
+              name: spendenplattform,
+              widget: string,
+              hint: 'Erscheint im Text, z. B. GoFundMe oder betterplace',
+            }
+          - { label: 'E-Mail', name: email, widget: string }
+          - { label: 'Telefon', name: telefon, widget: string }
+          - { label: 'Adresse', name: adresse, widget: string }
+          - { label: 'Träger — offizieller Name', name: traegerName, widget: string }
+          - { label: 'Träger — Rechtsform', name: traegerRechtsform, widget: string }
+          - { label: 'Registernummer', name: registernummer, widget: string }
+          - { label: 'Vertreten durch', name: vertretung, widget: string }
+          - { label: 'E-Mail für Datenschutzfragen', name: datenschutzKontakt, widget: string }
+          - { label: 'Betreute Kinder', name: kinderBetreut, widget: number, value_type: int }
+          - { label: 'Anzahl Einrichtungen', name: einrichtungen, widget: number, value_type: int }
+          - { label: 'Gegründet im Jahr', name: jahrGegruendet, widget: number, value_type: int }
+
+  # -----------------------------------------------------------
+  # 2) Aktuelles — der Bereich, der am häufigsten gepflegt wird
+  # -----------------------------------------------------------
+  - name: aktuelles
+    label: Aktuelles
+    label_singular: Beitrag
+    folder: src/content/aktuelles
+    create: true
+    slug: '{{year}}-{{month}}-{{slug}}'
+    sortable_fields: [datum, titel]
+    description: >
+      Berichte aus den Einrichtungen. Wichtig: mehrmals im Jahr etwas
+      veröffentlichen — eine Seite ohne neue Beiträge wirkt auf Spender tot.
+    fields:
+      - { label: 'Titel', name: titel, widget: string }
+      - { label: 'Datum', name: datum, widget: datetime, format: 'YYYY-MM-DD', date_format: 'DD.MM.YYYY', time_format: false }
+      - {
+          label: 'Kurzfassung',
+          name: kurzfassung,
+          widget: text,
+          hint: 'Ein bis zwei Sätze. Erscheint in der Übersicht und bei Google.',
+        }
+      - { label: 'Titelbild', name: bild, widget: image, required: false }
+      - {
+          label: 'Bildbeschreibung',
+          name: bildAlt,
+          widget: string,
+          required: false,
+          hint: 'Beschreibt das Bild für blinde Leser und Suchmaschinen.',
+        }
+      - {
+          label: 'Entwurf',
+          name: entwurf,
+          widget: boolean,
+          default: false,
+          hint: 'Angehakt = noch nicht öffentlich sichtbar.',
+        }
+      - { label: 'Text', name: body, widget: markdown }
+
+  # -----------------------------------------------------------
+  # 3) Arbeitsbereiche
+  # -----------------------------------------------------------
+  - name: projekte
+    label: Unsere Arbeit
+    label_singular: Bereich
+    folder: src/content/projekte
+    create: true
+    fields:
+      - { label: 'Titel', name: titel, widget: string }
+      - { label: 'Kurzfassung', name: kurzfassung, widget: text }
+      - {
+          label: 'Symbol',
+          name: icon,
+          widget: string,
+          default: '🌱',
+          hint: 'Ein einzelnes Emoji, z. B. 📚 🏠 🩺',
+        }
+      - {
+          label: 'Reihenfolge',
+          name: reihenfolge,
+          widget: number,
+          value_type: int,
+          default: 99,
+          hint: 'Kleinere Zahl = weiter oben.',
+        }
+      - { label: 'Text', name: body, widget: markdown }

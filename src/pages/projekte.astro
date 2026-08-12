@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SpendenButton from '../components/SpendenButton.astro';
+import { getCollection, render } from 'astro:content';
+
+const projekte = (await getCollection('projekte')).sort(
+  (a, b) => a.data.reihenfolge - b.data.reihenfolge
+);
+
+const gerendert = await Promise.all(
+  projekte.map(async (p) => ({ daten: p.data, Content: (await render(p)).Content }))
+);
+---
+
+<BaseLayout
+  titel="Unsere Arbeit"
+  beschreibung="Die drei Bereiche, in die Spenden fließen."
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Unsere Arbeit</p>
+      <h1>Wofür Spenden verwendet werden</h1>
+      <p class="lead">
+        Drei Bereiche, feste Budgets, jährliche Abrechnung. Was hier steht,
+        findest du im Jahresbericht mit Zahlen wieder.
+      </p>
+    </div>
+
+    <div class="container">
+      {gerendert.map(({ daten, Content }) => (
+        <article class="bereich">
+          <div class="bereich__kopf">
+            <span class="bereich__icon" aria-hidden="true">{daten.icon}</span>
+            <h2>{daten.titel}</h2>
+          </div>
+          <div class="prose bereich__text">
+            <Content />
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="container prose" style="margin-top: 3rem;">
+      <SpendenButton text="Arbeit unterstützen" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .bereich {
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2.5rem;
+  }
+  .bereich__kopf { display: flex; align-items: center; gap: 0.85rem; }
+  .bereich__icon { font-size: 1.9rem; }
+  .bereich__kopf h2 { margin: 0; }
+  .bereich__text { margin-top: 1.25rem; }
+  .bereich__text :global(p) { color: var(--ink-soft); }
+  .bereich__text :global(strong) { color: var(--ink); }
+</style>

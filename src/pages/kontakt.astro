@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout titel="Kontakt" beschreibung="So erreichst du uns.">
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Kontakt</p>
+      <h1>Schreib uns</h1>
+      <p class="lead">
+        Fragen zur Arbeit, zu Spenden oder zur Zusammenarbeit beantworten wir
+        gerne. Wir antworten meist innerhalb einer Woche.
+      </p>
+
+      <div class="kontaktbox">
+        <p>
+          <strong>E-Mail</strong><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+        <p>
+          <strong>Telefon</strong><br />
+          <a href={`tel:${site.telefon.replace(/\s/g, '')}`}>{site.telefon}</a>
+        </p>
+        <p>
+          <strong>Adresse</strong><br />
+          {site.adresse}
+        </p>
+      </div>
+
+      <h2>Warum es hier kein Kontaktformular gibt</h2>
+      <p>
+        Ein Formular müsste Daten irgendwo entgegennehmen und speichern — das
+        bedeutet Serverlogik, ein Verarbeitungsverzeichnis nach DSGVO und
+        zusätzliche Angriffsfläche. Eine E-Mail-Adresse erfüllt denselben Zweck
+        ohne diesen Aufwand.
+      </p>
+      <p class="notiz">
+        Falls du später doch ein Formular willst: Es gibt fertige Dienste, die
+        das ohne eigenen Server lösen. Sag Bescheid, dann bauen wir das ein.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .kontaktbox {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    margin-block: 2rem 3rem;
+  }
+  .kontaktbox p:last-child { margin-bottom: 0; }
+  .kontaktbox strong { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); }
+
+  .notiz {
+    font-size: 0.92rem;
+    color: var(--ink-faint);
+    border-left: 3px solid var(--border);
+    padding-left: 1rem;
+  }
+</style>

@@ -1,0 +1,55 @@
+---
+/**
+ * Das Grundgerüst jeder Seite.
+ *
+ * Alle Seiten in src/pages/ benutzen dieses Layout. Wenn du hier
+ * etwas änderst (z.B. die Navigation), ändert es sich überall.
+ * Das ist der eigentliche Vorteil gegenüber einzelnen HTML-Dateien.
+ */
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+import '../styles/global.css';
+
+interface Props {
+  titel: string;
+  beschreibung?: string;
+}
+
+const { titel, beschreibung = site.description } = Astro.props;
+const seitentitel = `${titel} — ${site.name}`;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seitentitel}</title>
+    <meta name="description" content={beschreibung} />
+
+    <!-- Social-Media-Vorschau -->
+    <meta property="og:title" content={seitentitel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!--
+      Absichtlich KEINE Google Fonts und kein Analytics-Skript.
+      Damit lädt die Seite nichts von fremden Servern und du
+      brauchst kein Cookie-Banner. Siehe README.
+    -->
+  </head>
+
+  <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    <Header />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

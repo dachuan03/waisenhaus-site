@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout titel="Impressum">
+  <section class="section">
+    <div class="container prose">
+      <h1>Impressum</h1>
+
+      <div class="warnung">
+        <strong>An dich, nicht an die Besucher:</strong> Diese Seite ist ein
+        Gerüst. Die Angaben müssen von der Organisation kommen und von ihr
+        verantwortet werden — trag hier nichts ein, was du dir selbst
+        zusammenreimst. Wenn die Seite deutsche Spender anspricht, lass den
+        Text im Zweifel einmal rechtlich prüfen.
+      </div>
+
+      <h2>Verantwortlich für den Inhalt</h2>
+      <p>
+        {site.traegerName}<br />
+        {site.traegerRechtsform}<br />
+        {site.adresse}
+      </p>
+
+      <h2>Vertreten durch</h2>
+      <p>{site.vertretung}</p>
+
+      <h2>Registereintrag</h2>
+      <p>Registernummer: {site.registernummer}</p>
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        Telefon: {site.telefon}
+      </p>
+
+      <h2>Hinweis zu Spenden</h2>
+      <p>
+        Über diese Website werden keine Zahlungen entgegengenommen. Der
+        Spenden-Button leitet auf {site.spendenplattform} weiter. Für die dortige
+        Abwicklung gelten die Bedingungen und die Datenschutzerklärung des
+        Plattformbetreibers.
+      </p>
+
+      <h2>Haftung für Links</h2>
+      <p>
+        Diese Website enthält Links zu externen Websites Dritter, auf deren
+        Inhalte wir keinen Einfluss haben. Für diese Inhalte ist stets der
+        jeweilige Anbieter verantwortlich.
+      </p>
+
+      <h2>Urheberrecht</h2>
+      <p>
+        Die Inhalte dieser Seite unterliegen dem Urheberrecht. Fotos werden nur
+        mit Zustimmung der abgebildeten Personen beziehungsweise ihrer
+        Sorgeberechtigten veröffentlicht.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .warnung {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    margin-bottom: 2.5rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  h2 { margin-top: 2.25rem; font-size: 1.2rem; }
+  p { color: var(--ink-soft); }
+</style>

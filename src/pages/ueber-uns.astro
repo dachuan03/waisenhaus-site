@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout titel="Über uns" beschreibung="Wer wir sind und wie wir arbeiten.">
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Über uns</p>
+      <h1>Wer wir sind</h1>
+      <p class="lead">
+        {site.name} betreibt seit {site.jahrGegruendet} zwei Einrichtungen in der
+        Provinz Quảng Nam im Zentrum Vietnams. Derzeit leben {site.kinderBetreut}
+        Kinder und Jugendliche bei uns.
+      </p>
+
+      <p>
+        <strong>Hinweis für dich, nicht für Besucher:</strong> Dieser Text ist ein
+        Platzhalter. Ersetze ihn durch die echte Geschichte der Organisation —
+        wer sie gegründet hat, warum, und was seither passiert ist. Konkrete,
+        überprüfbare Angaben sind hier wichtiger als schöne Formulierungen.
+      </p>
+
+      <h2>Wie wir arbeiten</h2>
+      <p>
+        Die Einrichtungen werden von festangestellten Betreuerinnen und Betreuern
+        aus der Region geführt. Wir arbeiten nicht mit Freiwilligen aus dem
+        Ausland, die für kurze Zeit kommen — für Kinder, die bereits Bindungen
+        verloren haben, ist ein ständiger Wechsel von Bezugspersonen schädlich.
+      </p>
+      <p>
+        Wir nehmen keine Besuchergruppen auf. Wer sich ein Bild machen möchte,
+        kann unseren Jahresbericht lesen oder direkt Kontakt aufnehmen.
+      </p>
+
+      <h2>Woher das Geld kommt</h2>
+      <p>
+        Der überwiegende Teil unserer Mittel stammt aus Privatspenden. Alle
+        Einnahmen und Ausgaben findest du auf der Seite
+        <a href="/transparenz/">Transparenz</a>.
+      </p>
+
+      <div class="hinweis">
+        <h3>Zum Umgang mit Fotos</h3>
+        <p>
+          Wir zeigen Kinder nur mit ausdrücklicher Zustimmung der Sorgeberechtigten
+          beziehungsweise der Einrichtungsleitung und nie in Verbindung mit
+          Angaben, die Rückschlüsse auf ihre persönliche Geschichte zulassen.
+          Namen in Berichten sind teilweise geändert.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hinweis {
+    margin-top: 3rem;
+    padding: 1.75rem;
+    background: var(--primary-soft);
+    border-radius: var(--radius);
+    border-left: 4px solid var(--primary);
+  }
+  .hinweis h3 { margin-top: 0; font-size: 1.05rem; }
+  .hinweis p { margin-bottom: 0; font-size: 0.95rem; color: var(--ink-soft); }
+</style>

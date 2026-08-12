@@ -1,0 +1,185 @@
+/* ============================================================
+   Globales Stylesheet
+   Alle Farben, Abstände und Schriftgrößen sind hier zentral
+   definiert. Wenn du das Aussehen ändern willst, änderst du
+   fast immer nur die Werte in :root weiter unten.
+   ============================================================ */
+
+:root {
+  /* --- Farben --- */
+  --bg: #fbf8f3;          /* warmes Cremeweiß als Seitenhintergrund */
+  --surface: #ffffff;     /* Karten, Boxen */
+  --surface-warm: #f5efe4;/* leicht abgesetzte Flächen */
+  --ink: #1f2421;         /* Haupttextfarbe */
+  --ink-soft: #55605a;    /* Fließtext, weniger wichtig */
+  --ink-faint: #8b938d;   /* Bildunterschriften, Meta-Angaben */
+  --primary: #14614f;     /* Hauptfarbe: tiefes Grün */
+  --primary-dark: #0e4739;
+  --primary-soft: #e6efeb;
+  --accent: #c96a2d;      /* Akzent: warmes Terrakotta (Spenden-Buttons) */
+  --accent-dark: #a9541f;
+  --accent-soft: #fdf1e6;
+  --border: #e7e0d5;
+
+  /* --- Typografie --- */
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  /* --- Maße --- */
+  --radius: 12px;
+  --radius-lg: 20px;
+  --maxw: 1120px;
+  --maxw-text: 68ch;
+  --shadow: 0 1px 2px rgba(31, 36, 33, 0.04), 0 8px 24px rgba(31, 36, 33, 0.06);
+}
+
+/* --- Grundlagen / Reset --- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); }
+h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1.1em; }
+
+a { color: var(--primary); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--primary-dark); }
+
+/* --- Layout-Hilfsklassen --- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.prose { max-width: var(--maxw-text); }
+
+/* Wenn .prose direkt auf dem .container sitzt, soll der Block linksbündig
+   bleiben statt in der Mitte zu schweben — sonst springt der Text auf
+   Seiten, die Text und breite Elemente (Tabellen, Karten) mischen. */
+.container.prose { max-width: var(--maxw); }
+.container.prose > * { max-width: var(--maxw-text); }
+
+.section { padding-block: clamp(3rem, 8vw, 5.5rem); }
+.section--warm { background: var(--surface-warm); }
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  margin-bottom: 0.75rem;
+}
+
+.lead { font-size: 1.15rem; color: var(--ink-soft); }
+
+/* --- Buttons --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.85em 1.6em;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+
+.btn--donate {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(201, 106, 45, 0.28);
+}
+.btn--donate:hover { background: var(--accent-dark); color: #fff; }
+
+.btn--primary { background: var(--primary); color: #fff; }
+.btn--primary:hover { background: var(--primary-dark); color: #fff; }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--border);
+}
+.btn--ghost:hover { background: var(--primary-soft); }
+
+/* --- Karten-Raster --- */
+.grid {
+  display: grid;
+  gap: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+.card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.card__body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+.card__meta { font-size: 0.85rem; color: var(--ink-faint); margin-bottom: 0.4rem; }
+.card__title { margin-bottom: 0.5rem; }
+.card__title a { color: inherit; text-decoration: none; }
+.card__title a:hover { color: var(--primary); }
+.card__text { color: var(--ink-soft); font-size: 0.97rem; margin-bottom: 1rem; }
+.card__more { margin-top: auto; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+
+/* --- Barrierefreiheit --- */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}

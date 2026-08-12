@@ -1,0 +1,135 @@
+---
+import site from '../data/site.json';
+import SpendenButton from './SpendenButton.astro';
+
+const pfad = Astro.url.pathname;
+const links = [
+  { href: '/ueber-uns/', text: 'Über uns' },
+  { href: '/projekte/', text: 'Unsere Arbeit' },
+  { href: '/aktuelles/', text: 'Aktuelles' },
+  { href: '/transparenz/', text: 'Transparenz' },
+  { href: '/kontakt/', text: 'Kontakt' },
+];
+
+const istAktiv = (href: string) => pfad === href || pfad === href.slice(0, -1);
+---
+
+<header class="kopf">
+  <div class="container kopf__innen">
+    <a class="marke" href="/">
+      <span class="marke__logo" aria-hidden="true">HV</span>
+      <span class="marke__text">{site.name}</span>
+    </a>
+
+    <input type="checkbox" id="menue-schalter" class="menue-schalter" />
+    <label for="menue-schalter" class="menue-knopf" aria-label="Menü öffnen">
+      <span></span><span></span><span></span>
+    </label>
+
+    <nav class="navi" aria-label="Hauptnavigation">
+      {links.map((l) => (
+        <a href={l.href} class:list={['navi__link', { 'navi__link--aktiv': istAktiv(l.href) }]}>
+          {l.text}
+        </a>
+      ))}
+      <SpendenButton text="Spenden" klasse="navi__spenden" />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .kopf {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(251, 248, 243, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .kopf__innen {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 72px;
+    flex-wrap: wrap;
+  }
+
+  .marke {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--ink);
+    margin-right: auto;
+  }
+
+  .marke__logo {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--primary);
+    color: #fff;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+  }
+
+  .marke__text {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+  }
+
+  .navi {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  .navi__link {
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-size: 0.96rem;
+    font-weight: 500;
+    padding-block: 0.35rem;
+    border-bottom: 2px solid transparent;
+  }
+  .navi__link:hover { color: var(--primary); }
+  .navi__link--aktiv { color: var(--primary); border-bottom-color: var(--accent); }
+
+  .navi__spenden { padding: 0.6em 1.25em; font-size: 0.94rem; }
+
+  /* Mobiles Menü — reines CSS, kein JavaScript nötig */
+  .menue-schalter { display: none; }
+  .menue-knopf { display: none; }
+
+  @media (max-width: 880px) {
+    .menue-knopf {
+      display: grid;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .menue-knopf span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+    }
+    .navi {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      width: 100%;
+      padding-block: 1.25rem 1.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .menue-schalter:checked ~ .navi { display: flex; }
+  }
+</style>

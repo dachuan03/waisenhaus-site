@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout titel="Datenschutzerklärung">
+  <section class="section">
+    <div class="container prose">
+      <h1>Datenschutzerklärung</h1>
+
+      <div class="warnung">
+        <strong>An dich, nicht an die Besucher:</strong> Dieser Text passt zu
+        genau dieser Seite, solange sie so bleibt wie sie ist — statisch, ohne
+        Formular, ohne Tracking, ohne externe Schriften. Sobald du irgendetwas
+        einbaust, das Daten sammelt oder von fremden Servern lädt (Analytics,
+        eingebettete Videos, Google Fonts, Karten), stimmt dieser Text nicht
+        mehr und muss ergänzt werden.
+      </div>
+
+      <h2>Verantwortliche Stelle</h2>
+      <p>
+        {site.traegerName}, {site.adresse}<br />
+        E-Mail: <a href={`mailto:${site.datenschutzKontakt}`}>{site.datenschutzKontakt}</a>
+      </p>
+
+      <h2>Welche Daten beim Besuch anfallen</h2>
+      <p>
+        Beim Aufruf dieser Website werden vom Hosting-Anbieter automatisch
+        technische Zugriffsdaten verarbeitet: IP-Adresse, Datum und Uhrzeit des
+        Zugriffs, aufgerufene Seite, übertragene Datenmenge sowie Browser- und
+        Betriebssystemangaben. Diese Verarbeitung ist technisch notwendig, um
+        die Seite auszuliefern, und stützt sich auf Art. 6 Abs. 1 lit. f DSGVO
+        (berechtigtes Interesse an einem sicheren, funktionierenden Angebot).
+      </p>
+
+      <h2>Cookies und Tracking</h2>
+      <p>
+        Diese Website setzt keine Cookies und verwendet keine Analyse- oder
+        Tracking-Dienste. Es findet keine Profilbildung statt.
+      </p>
+
+      <h2>Externe Inhalte</h2>
+      <p>
+        Es werden keine Schriftarten, Skripte oder Medien von fremden Servern
+        nachgeladen. Alle Dateien liegen auf demselben Server wie die Website.
+      </p>
+
+      <h2>Weiterleitung zu {site.spendenplattform}</h2>
+      <p>
+        Der Spenden-Button ist ein gewöhnlicher Link. Erst wenn du ihn anklickst,
+        wird eine Verbindung zu {site.spendenplattform} aufgebaut. Ab diesem
+        Zeitpunkt gilt die Datenschutzerklärung des dortigen Anbieters. Wir
+        erhalten keine Zahlungsdaten und keine personenbezogenen Angaben über
+        einzelne Spenden.
+      </p>
+
+      <h2>Kontaktaufnahme per E-Mail</h2>
+      <p>
+        Wenn du uns schreibst, verarbeiten wir deine Angaben zur Bearbeitung der
+        Anfrage (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Die Nachrichten werden
+        gelöscht, sobald sie nicht mehr benötigt werden.
+      </p>
+
+      <h2>Deine Rechte</h2>
+      <p>
+        Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung
+        der Verarbeitung, Datenübertragbarkeit sowie ein Widerspruchsrecht.
+        Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde
+        beschweren. Wende dich dafür an die oben genannte Adresse.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .warnung {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    margin-bottom: 2.5rem;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  h2 { margin-top: 2.25rem; font-size: 1.2rem; }
+  p { color: var(--ink-soft); }
+</style>
